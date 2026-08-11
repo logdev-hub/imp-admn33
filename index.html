@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Custo Real — Estudo de Caso de Importação</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#0D1B2A;
+    --bg-dark-2:#122840;
+    --paper:#F4F0E2;
+    --paper-2:#ECE6D2;
+    --ink:#152238;
+    --amber:#E3A008;
+    --amber-dark:#B9800A;
+    --teal:#2A9D8F;
+    --teal-dark:#1D746A;
+    --red-stamp:#B3311D;
+    --text-light:#E9EEF3;
+    --text-muted-light:#9FB4C7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg-dark);
+    color:var(--text-light);
+    font-family:'Space Grotesk', 'Segoe UI', sans-serif;
+    line-height:1.6;
+  }
+
+  .display-title, .section-title, .id-tag, .stamp, .eyebrow, .stop-label, .track-status{
+    font-family:'Bebas Neue', Impact, sans-serif;
+  }
+
+  code, .mono, .invoice-grid, .step-num, input.step-input, .unit-badge{
+    font-family:'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  a{ text-decoration:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:5rem 1rem 3.5rem;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(42,157,143,.18), transparent 45%),
+      radial-gradient(circle at 80% 0%, rgba(227,160,8,.14), transparent 40%),
+      var(--bg-dark);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .eyebrow{
+    display:inline-block;
+    letter-spacing:.12em;
+    font-size:.95rem;
+    color:var(--amber);
+    border:1px solid rgba(227,160,8,.4);
+    border-radius:999px;
+    padding:.35rem 1rem;
+    margin-bottom:1.5rem;
+  }
+  .display-title{
+    font-size:clamp(2.8rem, 7vw, 5.2rem);
+    letter-spacing:.03em;
+    line-height:1;
+    margin:0 0 1.25rem;
+    text-shadow:0 3px 0 rgba(0,0,0,.35);
+  }
+  .text-amber{ color:var(--amber); }
+  .lead-sub{
+    max-width:640px;
+    margin:0 auto;
+    font-size:1.15rem;
+    color:var(--text-muted-light);
+  }
+
+  /* ---------- JOURNEY NAV ---------- */
+  .journey{
+    background:var(--bg-dark-2);
+    padding:1.1rem 0;
+    position:sticky;
+    top:0;
+    z-index:20;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .journey-track{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:.25rem;
+  }
+  .journey .stop{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:var(--text-light);
+    padding:.25rem .9rem;
+    border-radius:10px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .journey .stop:hover{ background:rgba(227,160,8,.12); transform:translateY(-2px); }
+  .stop-emoji{ font-size:1.3rem; }
+  .stop-label{ font-size:.85rem; letter-spacing:.06em; color:var(--text-muted-light); }
+  .journey .line{
+    width:36px; height:2px;
+    background:repeating-linear-gradient(90deg, var(--amber) 0 6px, transparent 6px 12px);
+    margin:0 .15rem;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  main.container{ max-width:920px; padding-top:3.5rem; padding-bottom:1rem; }
+  .section{ margin-bottom:4rem; }
+  .section-title{
+    font-size:2rem;
+    letter-spacing:.02em;
+    color:var(--text-light);
+    margin-bottom:1.25rem;
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+
+  /* ---------- ID CARDS ---------- */
+  .id-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:14px;
+    padding:1.9rem 1.6rem 1.6rem;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.28);
+    height:100%;
+  }
+  .id-card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:7px;
+    background:repeating-linear-gradient(90deg, var(--amber) 0 12px, transparent 12px 24px);
+  }
+  .id-card.teal::before{
+    background:repeating-linear-gradient(90deg, var(--teal) 0 12px, transparent 12px 24px);
+  }
+  .id-avatar{
+    font-size:2.4rem;
+    width:64px; height:64px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--paper-2);
+    border-radius:50%;
+    margin-bottom:.9rem;
+  }
+  .id-tag{
+    display:inline-block;
+    font-size:.85rem;
+    letter-spacing:.1em;
+    color:var(--amber-dark);
+    margin-bottom:.15rem;
+  }
+  .id-card.teal .id-tag{ color:var(--teal-dark); }
+  .id-card h3{ margin-bottom:.15rem; font-weight:700; }
+  .id-role{ font-weight:600; color:#4a4130; margin-bottom:.6rem; }
+  .id-card.teal .id-role{ color:#2f4a47; }
+  .id-card p:last-child{ margin-bottom:0; font-size:.96rem; color:#3a3428; }
+
+  /* ---------- PHONE MOCK ---------- */
+  .phone-mock{
+    max-width:520px;
+    margin:1.75rem auto 0;
+    background:var(--bg-dark-2);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:1.5rem;
+  }
+  .bubble{
+    max-width:82%;
+    padding:.7rem 1rem;
+    border-radius:16px;
+    margin-bottom:.7rem;
+    font-size:.98rem;
+  }
+  .bubble-marina{
+    background:var(--amber);
+    color:#241a00;
+    margin-left:auto;
+    border-bottom-right-radius:4px;
+  }
+  .bubble-rafael{
+    background:var(--teal);
+    color:#04211d;
+    margin-right:auto;
+    border-bottom-left-radius:4px;
+  }
+
+  /* ---------- INVOICE CARD ---------- */
+  .invoice-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:14px;
+    padding:1.8rem;
+    position:relative;
+    box-shadow:0 14px 30px rgba(0,0,0,.28);
+  }
+  .stamp{
+    position:absolute;
+    top:1.1rem; right:1.4rem;
+    border:2px solid var(--red-stamp);
+    color:var(--red-stamp);
+    font-size:.85rem;
+    letter-spacing:.12em;
+    padding:.25rem .6rem;
+    border-radius:6px;
+    transform:rotate(8deg);
+    opacity:.85;
+  }
+  .invoice-grid{
+    display:grid;
+    grid-template-columns:1fr auto;
+    row-gap:.5rem;
+    column-gap:1.5rem;
+    font-size:.95rem;
+    margin-top:2.75rem;
+  }
+  .invoice-grid .k{ color:#4a4130; }
+  .invoice-grid .v{ font-weight:600; text-align:right; }
+  .invoice-row{ display:contents; }
+  .invoice-row:nth-child(odd) .k, .invoice-row:nth-child(odd) .v{
+    background:var(--paper-2);
+  }
+  .invoice-grid .k, .invoice-grid .v{ padding:.4rem .5rem; border-radius:6px; }
+  .invoice-note{
+    margin:1rem 0 0;
+    font-size:.85rem;
+    font-style:italic;
+    color:#5b5238;
+  }
+
+  /* ---------- PROGRESS TRACK ---------- */
+  .track-progress{
+    max-width:640px;
+    margin:1.75rem auto .35rem;
+    position:relative;
+    padding:1.4rem 1rem .6rem;
+  }
+  .track-line{
+    height:6px;
+    background:rgba(255,255,255,.12);
+    border-radius:999px;
+    position:relative;
+    overflow:visible;
+  }
+  .track-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    border-radius:999px;
+    transition:width .35s ease;
+  }
+  .track-box{
+    position:absolute;
+    top:-14px;
+    left:0%;
+    font-size:1.5rem;
+    transform:translateX(-50%);
+    transition:left .35s ease;
+  }
+  .track-endpoints{
+    display:flex; justify-content:space-between;
+    font-size:1.1rem;
+    margin-top:.4rem;
+    color:var(--text-muted-light);
+  }
+  .track-status{
+    letter-spacing:.06em;
+    font-size:1.1rem;
+    color:var(--amber);
+    margin-bottom:1.75rem;
+  }
+
+  /* ---------- STEP CARDS ---------- */
+  .step-card{
+    background:var(--bg-dark-2);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:1.1rem 1.3rem;
+    margin-bottom:.9rem;
+    display:flex;
+    gap:1rem;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .step-num{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--amber);
+    color:#241a00;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600;
+    font-size:1rem;
+  }
+  .step-question{ flex:1 1 320px; font-size:.98rem; }
+  .step-answer{ flex:0 1 220px; display:flex; }
+  .unit-badge{
+    background:var(--paper-2);
+    color:var(--ink);
+    border:1px solid #cfc7ac;
+    border-right:none;
+    border-radius:8px 0 0 8px;
+    padding:.45rem .6rem;
+    font-size:.85rem;
+    display:flex; align-items:center;
+  }
+  input.step-input{
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid #cfc7ac;
+    border-radius:0 8px 8px 0;
+    padding:.45rem .6rem;
+    width:100%;
+    font-size:.95rem;
+  }
+  input.step-input:focus{
+    outline:3px solid var(--amber);
+    outline-offset:1px;
+  }
+  input.step-input.filled{ border-color:var(--teal); }
+
+  /* ---------- QUESTION CARDS ---------- */
+  .q-card{
+    background:var(--bg-dark-2);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:1.2rem 1.3rem;
+    height:100%;
+  }
+  .q-icon{ font-size:1.5rem; margin-bottom:.4rem; display:block; }
+  .q-card textarea{
+    width:100%;
+    margin-top:.75rem;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid #cfc7ac;
+    border-radius:8px;
+    padding:.6rem;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:.92rem;
+  }
+  .q-card textarea:focus{ outline:3px solid var(--amber); outline-offset:1px; }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    padding:2.5rem 1rem 3rem;
+    color:var(--text-muted-light);
+    font-size:.9rem;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+
+  a.stop:focus-visible, button:focus-visible{
+    outline:3px solid var(--amber);
+    outline-offset:2px;
+  }
+
+  @media (max-width:576px){
+    .invoice-grid{ font-size:.88rem; }
+    .step-answer{ flex-basis:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container text-center">
+    <span class="eyebrow">🛃 ESTUDO DE CASO · AULA 2 · COMÉRCIO EXTERIOR</span>
+    <h1 class="display-title">OPERAÇÃO<br><span class="text-amber">CUSTO REAL</span></h1>
+    <p class="lead-sub">Um fone de ouvido custa US$ 8,00 lá na fábrica. Quanto custa de verdade quando chega na loja? 🕵️‍♀️📦 Vamos descobrir juntos.</p>
+  </div>
+</header>
+
+<nav class="journey" aria-label="Navegação pela jornada do produto">
+  <div class="container">
+    <div class="journey-track">
+      <a href="#personagens" class="stop"><span class="stop-emoji">🇨🇳</span><span class="stop-label">XANGAI</span></a>
+      <div class="line"></div>
+      <a href="#caso" class="stop"><span class="stop-emoji">🚢</span><span class="stop-label">ALTO-MAR</span></a>
+      <div class="line"></div>
+      <a href="#calculo" class="stop"><span class="stop-emoji">🛃</span><span class="stop-label">ALFÂNDEGA</span></a>
+      <div class="line"></div>
+      <a href="#perguntas" class="stop"><span class="stop-emoji">🏪</span><span class="stop-label">LOJA</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="personagens" class="section">
+    <h2 class="section-title">👥 Quem está nessa história</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="id-card">
+          <div class="id-avatar">🙋‍♀️</div>
+          <span class="id-tag">CRACHÁ Nº 001</span>
+          <h3>Marina Duarte</h3>
+          <p class="id-role">32 anos · Dona da Conecta Acessórios 🛍️</p>
+          <p>Loja de acessórios em Guarulhos (SP). Vende capinhas, carregadores e fones de ouvido — na loja física e pelo Instagram. Está cansada de pagar caro aos distribuidores nacionais.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="id-card teal">
+          <div class="id-avatar">🧑‍💼</div>
+          <span class="id-tag">CRACHÁ Nº 002</span>
+          <h3>Rafael Nogueira</h3>
+          <p class="id-role">40 anos · Consultor de Comércio Exterior 🌐</p>
+          <p>Amigo de infância de Marina. Autônomo, já ajudou várias pequenas empresas a dar os primeiros passos numa importação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caso" class="section">
+    <h2 class="section-title">📖 O caso</h2>
+    <p>Marina encontrou, em uma plataforma de fornecedores chineses, um modelo de fone de ouvido Bluetooth TWS que vinha fazendo sucesso entre seus clientes. O fornecedor oferecia um preço muito mais baixo do que ela pagava aos distribuidores brasileiros — mas ela nunca tinha importado nada e não sabia se a conta realmente fechava. Ela ligou para Rafael. 📱</p>
+
+    <div class="phone-mock">
+      <div class="bubble bubble-marina">Rafael, encontrei um fone por US$ 8 a unidade 😳 Aqui eu compro parecido por R$ 30 do distribuidor. Parece bom demais pra ser verdade...</div>
+      <div class="bubble bubble-rafael">Calma, Marina 😄 Oito dólares é só o preço lá na fábrica. Até ele chegar na sua loja, ainda entram frete, seguro, impostos e outras taxas.</div>
+      <div class="bubble bubble-rafael">Vamos montar essa conta passo a passo. Só no final a gente descobre se compensa. 📊</div>
+      <div class="bubble bubble-marina">Bora! 🙌 Manda os dados que eu tento calcular.</div>
+    </div>
+
+    <p class="mt-3">Rafael passou pra Marina os dados da operação. Agora é a <strong>sua</strong> vez de ajudá-la a descobrir o custo real de cada fone. 🧮</p>
+  </section>
+
+  <section id="dados" class="section">
+    <h2 class="section-title">🧾 Dados da operação</h2>
+    <div class="invoice-card">
+      <span class="stamp">CONFIDENCIAL</span>
+      <div class="invoice-grid">
+        <div class="invoice-row"><span class="k">🎧 Produto</span><span class="v">Fones de ouvido Bluetooth TWS</span></div>
+        <div class="invoice-row"><span class="k">📦 Quantidade</span><span class="v">500 unidades</span></div>
+        <div class="invoice-row"><span class="k">🌏 Incoterm</span><span class="v">FOB — Porto de Xangai</span></div>
+        <div class="invoice-row"><span class="k">💵 Preço unitário (FOB)</span><span class="v">US$ 8,00</span></div>
+        <div class="invoice-row"><span class="k">🚢 Frete internacional</span><span class="v">US$ 350,00</span></div>
+        <div class="invoice-row"><span class="k">🛡️ Seguro internacional</span><span class="v">US$ 50,00</span></div>
+        <div class="invoice-row"><span class="k">💱 Câmbio (para o exercício)</span><span class="v">R$ 5,40 / US$</span></div>
+        <div class="invoice-row"><span class="k">🛃 Imposto de Importação (II)</span><span class="v">20% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🏭 IPI</span><span class="v">15% sobre (valor aduaneiro + II)</span></div>
+        <div class="invoice-row"><span class="k">📄 PIS/COFINS-Importação</span><span class="v">11,75% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🧾 ICMS</span><span class="v">18% (simplificado)</span></div>
+        <div class="invoice-row"><span class="k">🧑‍💼 Despachante aduaneiro</span><span class="v">R$ 800,00</span></div>
+        <div class="invoice-row"><span class="k">🏬 Armazenagem</span><span class="v">R$ 300,00</span></div>
+        <div class="invoice-row"><span class="k">💻 Taxa Siscomex</span><span class="v">R$ 200,00</span></div>
+      </div>
+      <p class="invoice-note">⚠️ Alíquotas e câmbio simplificados para fins didáticos — na prática, cada tributo segue regras próprias definidas pela Receita Federal e pela Sefaz do estado.</p>
+    </div>
+  </section>
+
+  <section id="calculo" class="section">
+    <h2 class="section-title">🧮 Passo a passo — mão na massa</h2>
+    <p>Preencham em grupo, na ordem. Conforme as respostas forem digitadas, acompanhem o contêiner navegando até a loja da Marina! 📦</p>
+
+    <div class="track-progress">
+      <div class="track-line"><div class="track-fill" id="trackFill"></div></div>
+      <div class="track-box" id="trackBox" style="left:0%;">🚢</div>
+      <div class="track-endpoints"><span>🇨🇳 Xangai</span><span>Guarulhos 🏪</span></div>
+    </div>
+    <p class="text-center track-status" id="trackStatus">0 de 11 etapas concluídas</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-question">Valor FOB total = Quantidade × Preço unitário (FOB)</div>
+        <div class="step-answer"><span class="unit-badge">US$</span><input type="text" class="step-input" aria-label="Resposta passo 1" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-question">Valor CIF (US$) = Valor FOB + Frete internacional + Seguro internacional</div>
+        <div class="step-answer"><span class="unit-badge">US$</span><input type="text" class="step-input" aria-label="Resposta passo 2" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-question">Valor aduaneiro (R$) = Valor CIF (US$) × Câmbio</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 3" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-question">Imposto de Importação (II) = Valor aduaneiro × 20%</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 4" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-question">IPI = (Valor aduaneiro + II) × 15%</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 5" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-question">PIS/COFINS-Importação = Valor aduaneiro × 11,75%</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 6" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">7</div>
+        <div class="step-question">Despesas aduaneiras = Despachante + Armazenagem + Taxa Siscomex</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 7" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">8</div>
+        <div class="step-question">Base do ICMS = Valor aduaneiro + II + IPI + PIS/COFINS + Despesas aduaneiras</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 8" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">9</div>
+        <div class="step-question">ICMS = Base do ICMS × 18%</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 9" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">10</div>
+        <div class="step-question">Custo total da importação = Base do ICMS + ICMS</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 10" placeholder="Digite aqui"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">11</div>
+        <div class="step-question">Custo unitário por fone = Custo total ÷ Quantidade (500 unidades)</div>
+        <div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 11" placeholder="Digite aqui"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" class="section">
+    <h2 class="section-title">💬 Para debater em grupo</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="q-card">
+          <span class="q-icon">📉</span>
+          <strong>Quais fatores poderiam fazer esse custo final variar — para cima ou para baixo?</strong>
+          <textarea rows="3" placeholder="Anotações do grupo..." aria-label="Resposta pergunta 1"></textarea>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="q-card">
+          <span class="q-icon">🔄</span>
+          <strong>Se Marina tivesse negociado em Incoterm CIF em vez de FOB, o que mudaria na responsabilidade dela durante o transporte?</strong>
+          <textarea rows="3" placeholder="Anotações do grupo..." aria-label="Resposta pergunta 2"></textarea>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="q-card">
+          <span class="q-icon">⚖️</span>
+          <strong>Vale mais a pena importar diretamente ou comprar de um distribuidor nacional? Que riscos existem na importação que não existem na compra local?</strong>
+          <textarea rows="3" placeholder="Anotações do grupo..." aria-label="Resposta pergunta 3"></textarea>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="q-card">
+          <span class="q-icon">💱</span>
+          <strong>Se o dólar subisse de R$ 5,40 para R$ 5,80 antes do embarque, qual seria o impacto no custo unitário?</strong>
+          <textarea rows="3" placeholder="Anotações do grupo..." aria-label="Resposta pergunta 4"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer text-center">
+  <p class="mb-0">Senac Guarulhos 🎓 · Curso Técnico em Administração · Comércio Exterior — Aula 2</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Progress track: moves a container along the journey as students fill in the 11 steps
+  (function(){
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('.step-input'));
+    var fill = document.getElementById('trackFill');
+    var box = document.getElementById('trackBox');
+    var status = document.getElementById('trackStatus');
+    var total = inputs.length;
+
+    function update(){
+      var filled = inputs.filter(function(i){ return i.value.trim().length > 0; }).length;
+      var pct = Math.round((filled / total) * 100);
+      fill.style.width = pct + '%';
+      box.style.left = pct + '%';
+      status.textContent = filled + ' de ' + total + ' etapas concluídas';
+
+      if(pct === 0){ box.textContent = '🚢'; }
+      else if(pct < 40){ box.textContent = '🚢'; }
+      else if(pct < 75){ box.textContent = '🛃'; }
+      else if(pct < 100){ box.textContent = '🚚'; }
+      else { box.textContent = '🎉'; status.textContent = 'Missão cumprida! Contêiner entregue na loja 🏪'; }
+    }
+
+    inputs.forEach(function(input){
+      input.addEventListener('input', function(){
+        input.classList.toggle('filled', input.value.trim().length > 0);
+        update();
+      });
+    });
+
+    update();
+  })();
+</script>
+</body>
+</html>
