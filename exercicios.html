@@ -105,7 +105,7 @@
   <div class="container text-center">
     <span class="eyebrow">🧮 COMPLEMENTO · AULA 2 · COMÉRCIO EXTERIOR</span>
     <h1 class="display-title">EXERCÍCIOS<br><span class="text-amber">DE FIXAÇÃO</span></h1>
-    <p class="lead-sub">Dois exercícios para praticar o cálculo de custos de importação, com produtos e fornecedores diferentes. 📦🧾</p>
+    <p class="lead-sub">Quatro exercícios para praticar o cálculo de custos de importação, com produtos e fornecedores diferentes. 📦🧾</p>
   </div>
 </header>
 
@@ -113,6 +113,8 @@
   <div class="container inner">
     <a href="#ex1">🧮 Exercício 1 — Canecas</a>
     <a href="#ex3">⚖️ Exercício 2 — Fornecedor A ou B</a>
+    <a href="#ex-mochilas">🎒 Exercício 3 — Mochilas</a>
+    <a href="#ex-luminarias">💡 Exercício 4 — Pedido Pequeno ou Grande</a>
   </div>
 </nav>
 
@@ -241,6 +243,130 @@
     </div>
   </section>
 
+  <section id="ex-mochilas" class="section">
+    <h2 class="section-title">🎒 Exercício 3 — Mochilas impermeáveis</h2>
+    <p class="section-sub">Uma loja de artigos para viagem quer importar mochilas impermeáveis para notebook da China. Calcule o custo real de cada mochila posta na loja.</p>
+
+    <div class="invoice-card">
+      <span class="stamp">DADOS</span>
+      <h4>Dados da operação</h4>
+      <div class="invoice-grid">
+        <div class="invoice-row"><span class="k">🎒 Produto</span><span class="v">Mochilas impermeáveis para notebook</span></div>
+        <div class="invoice-row"><span class="k">📦 Quantidade</span><span class="v">250 unidades</span></div>
+        <div class="invoice-row"><span class="k">🌏 Incoterm</span><span class="v">FOB</span></div>
+        <div class="invoice-row"><span class="k">💵 Preço unitário (FOB)</span><span class="v">US$ 9,00</span></div>
+        <div class="invoice-row"><span class="k">🚢 Frete internacional</span><span class="v">US$ 300,00</span></div>
+        <div class="invoice-row"><span class="k">🛡️ Seguro internacional</span><span class="v">US$ 60,00</span></div>
+        <div class="invoice-row"><span class="k">💱 Câmbio considerado</span><span class="v">R$ 5,40 / US$</span></div>
+        <div class="invoice-row"><span class="k">🛃 Imposto de Importação (II)</span><span class="v">20% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🏭 IPI</span><span class="v">15% sobre (valor aduaneiro + II)</span></div>
+        <div class="invoice-row"><span class="k">📄 PIS/COFINS-Importação</span><span class="v">11,75% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🧾 ICMS</span><span class="v">18% (simplificado)</span></div>
+        <div class="invoice-row"><span class="k">🧑‍💼 Despachante aduaneiro</span><span class="v">R$ 750,00</span></div>
+        <div class="invoice-row"><span class="k">🏬 Armazenagem</span><span class="v">R$ 300,00</span></div>
+        <div class="invoice-row"><span class="k">💻 Taxa Siscomex</span><span class="v">R$ 200,00</span></div>
+      </div>
+      <p class="invoice-note">⚠️ Alíquotas e câmbio simplificados para fins didáticos.</p>
+    </div>
+
+    <div class="track-progress">
+      <div class="track-line"><div class="track-fill" id="fill-ex-mochilas"></div></div>
+      <div class="track-box" id="box-ex-mochilas" style="left:0%;">🚢</div>
+    </div>
+    <p class="track-status" id="status-ex-mochilas">0 de 11 etapas concluídas</p>
+
+    <div class="steps" id="steps-ex-mochilas">
+      <div class="step-card"><div class="step-num">1</div><div class="step-question">Valor FOB total = Quantidade × Preço unitário (FOB)</div><div class="step-answer"><span class="unit-badge">US$</span><input type="text" class="step-input" aria-label="Resposta passo 1"></div></div>
+      <div class="step-card"><div class="step-num">2</div><div class="step-question">Valor CIF (US$) = Valor FOB + Frete internacional + Seguro internacional</div><div class="step-answer"><span class="unit-badge">US$</span><input type="text" class="step-input" aria-label="Resposta passo 2"></div></div>
+      <div class="step-card"><div class="step-num">3</div><div class="step-question">Valor aduaneiro (R$) = Valor CIF (US$) × Câmbio</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 3"></div></div>
+      <div class="step-card"><div class="step-num">4</div><div class="step-question">Imposto de Importação (II) = Valor aduaneiro × 20%</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 4"></div></div>
+      <div class="step-card"><div class="step-num">5</div><div class="step-question">IPI = (Valor aduaneiro + II) × 15%</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 5"></div></div>
+      <div class="step-card"><div class="step-num">6</div><div class="step-question">PIS/COFINS-Importação = Valor aduaneiro × 11,75%</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 6"></div></div>
+      <div class="step-card"><div class="step-num">7</div><div class="step-question">Despesas aduaneiras = Despachante + Armazenagem + Taxa Siscomex</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 7"></div></div>
+      <div class="step-card"><div class="step-num">8</div><div class="step-question">Base do ICMS = Valor aduaneiro + II + IPI + PIS/COFINS + Despesas aduaneiras</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 8"></div></div>
+      <div class="step-card"><div class="step-num">9</div><div class="step-question">ICMS = Base do ICMS × 18%</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 9"></div></div>
+      <div class="step-card"><div class="step-num">10</div><div class="step-question">Custo total da importação = Base do ICMS + ICMS</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 10"></div></div>
+      <div class="step-card"><div class="step-num">11</div><div class="step-question">Custo unitário = Custo total ÷ Quantidade (250 unidades)</div><div class="step-answer"><span class="unit-badge">R$</span><input type="text" class="step-input" aria-label="Resposta passo 11"></div></div>
+    </div>
+  </section>
+
+  <section id="ex-luminarias" class="section">
+    <h2 class="section-title">💡 Exercício 4 — Pedido pequeno ou pedido grande?</h2>
+    <p class="section-sub">Uma loja de decoração vai importar luminárias de mesa com LED do mesmo fornecedor chinês, que oferece desconto por volume. A loja quer saber se vale a pena arriscar mais capital comprando um lote maior. Compare o custo unitário dos dois cenários.</p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="invoice-card" style="margin-bottom:0;">
+          <h4>Pedido Pequeno — 200 unidades</h4>
+          <div class="invoice-grid">
+            <div class="invoice-row"><span class="k">💵 Preço unitário (FOB)</span><span class="v">US$ 5,00</span></div>
+            <div class="invoice-row"><span class="k">🚢 Frete internacional</span><span class="v">US$ 180,00</span></div>
+            <div class="invoice-row"><span class="k">🛡️ Seguro internacional</span><span class="v">US$ 25,00</span></div>
+            <div class="invoice-row"><span class="k">🏬 Armazenagem</span><span class="v">R$ 220,00</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="invoice-card teal" style="margin-bottom:0;">
+          <h4>Pedido Grande — 500 unidades</h4>
+          <div class="invoice-grid">
+            <div class="invoice-row"><span class="k">💵 Preço unitário (FOB)</span><span class="v">US$ 4,20</span></div>
+            <div class="invoice-row"><span class="k">🚢 Frete internacional</span><span class="v">US$ 380,00</span></div>
+            <div class="invoice-row"><span class="k">🛡️ Seguro internacional</span><span class="v">US$ 55,00</span></div>
+            <div class="invoice-row"><span class="k">🏬 Armazenagem</span><span class="v">R$ 380,00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="invoice-card" style="margin-top:1.25rem;">
+      <span class="stamp">DADOS</span>
+      <h4>Dados comuns aos dois pedidos</h4>
+      <div class="invoice-grid">
+        <div class="invoice-row"><span class="k">🌏 Incoterm</span><span class="v">FOB (nos dois pedidos)</span></div>
+        <div class="invoice-row"><span class="k">💱 Câmbio considerado</span><span class="v">R$ 5,40 / US$</span></div>
+        <div class="invoice-row"><span class="k">🛃 Imposto de Importação (II)</span><span class="v">20% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🏭 IPI</span><span class="v">15% sobre (valor aduaneiro + II)</span></div>
+        <div class="invoice-row"><span class="k">📄 PIS/COFINS-Importação</span><span class="v">11,75% sobre o valor aduaneiro</span></div>
+        <div class="invoice-row"><span class="k">🧾 ICMS</span><span class="v">18% (simplificado)</span></div>
+        <div class="invoice-row"><span class="k">🧑‍💼 Despachante aduaneiro</span><span class="v">R$ 700,00 (igual nos dois pedidos)</span></div>
+        <div class="invoice-row"><span class="k">💻 Taxa Siscomex</span><span class="v">R$ 200,00 (igual nos dois pedidos)</span></div>
+      </div>
+      <p class="invoice-note">💡 Dica: o despachante e a taxa Siscomex não mudam com a quantidade — só a armazenagem cresce um pouco no pedido grande. É isso que dilui o custo fixo por unidade.</p>
+    </div>
+
+    <div class="track-progress">
+      <div class="track-line"><div class="track-fill" id="fill-ex-luminarias"></div></div>
+      <div class="track-box" id="box-ex-luminarias" style="left:0%;">🚢</div>
+    </div>
+    <p class="track-status" id="status-ex-luminarias">0 de 18 células concluídas</p>
+
+    <div class="compare-wrap">
+      <table class="compare-table" id="table-ex-luminarias">
+        <caption>Calculem e comparem</caption>
+        <thead>
+          <tr><th>O que calcular</th><th>Pedido Pequeno</th><th>Pedido Grande</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">Valor aduaneiro (R$)</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - Valor aduaneiro"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - Valor aduaneiro"></td></tr>
+          <tr><td class="label">II</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - II"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - II"></td></tr>
+          <tr><td class="label">IPI</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - IPI"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - IPI"></td></tr>
+          <tr><td class="label">PIS/COFINS</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - PIS/COFINS"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - PIS/COFINS"></td></tr>
+          <tr><td class="label">Despesas aduaneiras</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - Despesas aduaneiras"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - Despesas aduaneiras"></td></tr>
+          <tr><td class="label">Base do ICMS</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - Base do ICMS"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - Base do ICMS"></td></tr>
+          <tr><td class="label">ICMS</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - ICMS"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - ICMS"></td></tr>
+          <tr><td class="label">Custo total</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - Custo total"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - Custo total"></td></tr>
+          <tr><td class="label">Custo unitário</td><td><input type="text" class="cmp-input" aria-label="Pedido Pequeno - Custo unitário"></td><td><input type="text" class="cmp-input" aria-label="Pedido Grande - Custo unitário"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="decision-box">
+      <strong>💬 Vale a pena arriscar mais capital no pedido grande? Justifiquem com os números.</strong>
+      <textarea rows="3" placeholder="Resposta do grupo..." aria-label="Justificativa da escolha"></textarea>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -284,6 +410,22 @@
     document.getElementById('fill-ex3'),
     document.getElementById('box-ex3'),
     document.getElementById('status-ex3'),
+    'células concluídas'
+  );
+
+  attachProgress(
+    Array.prototype.slice.call(document.querySelectorAll('#steps-ex-mochilas .step-input')),
+    document.getElementById('fill-ex-mochilas'),
+    document.getElementById('box-ex-mochilas'),
+    document.getElementById('status-ex-mochilas'),
+    'etapas concluídas'
+  );
+
+  attachProgress(
+    Array.prototype.slice.call(document.querySelectorAll('#table-ex-luminarias .cmp-input')),
+    document.getElementById('fill-ex-luminarias'),
+    document.getElementById('box-ex-luminarias'),
+    document.getElementById('status-ex-luminarias'),
     'células concluídas'
   );
 </script>
